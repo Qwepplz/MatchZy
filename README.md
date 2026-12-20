@@ -1,31 +1,13 @@
-MatchZy - Match Plugin for CS2!
-==============
+# MatchZy PvE
 
-MatchZy is a plugin for CS2 (Counter Strike 2) for running and managing practice/pugs/scrims/matches with easy configuration!
+MatchZy runs one 5v5 match at a time on the current map of a Counter-Strike 2 server. Players choose a side and enter `.start` during warmup. MatchZy balances team sizes with Bots, locks the human roster, and returns the server to warmup after the match.
 
-[![Discord](https://discordapp.com/api/guilds/1169549878490304574/widget.png?style=banner2)](https://discord.gg/2zvhy9m7qg)
+The match supports an optional knife round, halftime, overtime, player pause votes, and admin controls. Player and match statistics are stored in SQLite, with a CSV export after each completed match. CS2-Bot-Improver can run alongside MatchZy and manage Bot behavior.
 
-## Feature Highlights:
-
-* Pug mode with simple commands to manage!
-* Support of [Get5 Panel!](https://shobhit-pathak.github.io/MatchZy/get5/)
-* Support BO1/BO3/BO5 and Veto when using Match configuration or Get5 Panel!
-* [Setting up matches](https://shobhit-pathak.github.io/MatchZy/match_setup/) and locking players into their team
-* Practice Mode with `.bot`, `.spawn`, `.ctspawn`, `.tspawn`, `.nobots`, `.rethrow`, `.last`, `.timer`, `.clear`, `.exitprac` and many more commands!
-* Knife round (With expected logic, i.e., team with most players win. If same number of players, then team with HP advantage wins. If same HP, winner is decided randomly)
-* Automatically starts demo recording and stop recording when match is ended (Make sure you have tv_enable 1)
-* Automatically uploads demo on map end on the given URL.
-* Players whitelisting (Thanks to [DEAFPS](https://github.com/DEAFPS)!)
-* Damage report after every round
-* Ability to create admin and allowing them access to admin commands
-* Database Stats and CSV Stats! MatchZy stores data and stats of all the matches in a local SQLite database (MySQL Database is also supported!) and also creates a CSV file for detailed stats of every player in that match!
-* Provides easy configuration
-* And much more!!
-
-
-## Documentation
-
-## [shobhit-pathak.github.io/MatchZy/](https://shobhit-pathak.github.io/MatchZy/)
+- [Installation](documentation/docs/installation.md)
+- [Commands](documentation/docs/commands.md)
+- [Configuration and migration](documentation/docs/configuration.md)
+- [SQLite and CSV statistics](documentation/docs/database_stats.md)
 
 ## Donation
 
@@ -36,11 +18,6 @@ Buy Me A Coffee:
 Steam Tradelink: 
 
 https://steamcommunity.com/tradeoffer/new/?partner=194101533&token=1TI76S3p
-
-## Want CS2 Server with MatchZy?
-
-Buy it from DatHost (MatchZy can be installed directly on DatHost servers by using their 1-click installer from mods and plugins section!):
-https://dathost.net/r/matchzy 
 
 ## License
 MIT

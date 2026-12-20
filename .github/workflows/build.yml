@@ -35,7 +35,8 @@ jobs:
           CSSHARP_VERSION=$(grep -Po '<PackageReference Include="CounterStrikeSharp.API" Version="\K\d+(\.\d+)*' MatchZy.csproj)
           echo "Creating MatchZy base package with version: $MATCHZY_VERSION"
           dotnet publish -o package/addons/counterstrikesharp/plugins/MatchZy
-          cp -r cfg package 
+          mkdir -p package/cfg/MatchZy
+          cp cfg/MatchZy/{config,warmup,knife,live}.cfg package/cfg/MatchZy/
           cd package && zip -q -r ../MatchZy-$MATCHZY_VERSION.zip * && cd ..
     
           echo "Creating package with CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION for Linux"
@@ -59,7 +60,8 @@ jobs:
           rm -r package/*
 
           echo "Creating package with CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION for Windows"
-          cp -r cfg package
+          mkdir -p package/cfg/MatchZy
+          cp cfg/MatchZy/{config,warmup,knife,live}.cfg package/cfg/MatchZy/
           cd package/
           echo "Installing CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION"
           [ -e addons/counterstrikesharp ] && rm -rf addons/counterstrikesharp && echo "CounterStrikeSharp removed" || echo "old CounterStrikeSharp not found"

@@ -1,14 +1,11 @@
 # Installation
 
-* Install [Metamod](https://cs2.poggu.me/metamod/installation/)
-* Install [CounterStrikeSharp (CSSharp)](https://docs.cssharp.dev/guides/getting-started/). (**Note**: This step can be skipped if you install [MatchZy with CSSharp release](https://github.com/shobhit-pathak/MatchZy/releases/))
-	* Go to this link: https://github.com/roflmuffin/CounterStrikeSharp/releases
-	* Scroll down and download 'counterstrikesharp-with-runtime'
-	* Extract the addons folder to the csgo/ directory of the dedicated server. The contents of your addons folder should contain both the counterstrikesharp folder and the metamod folder
-	* Verify the installation by typing `meta list` on server console. You should see CounterStrikeSharp plugin by Roflmuffin
-	* You can refer to https://docs.cssharp.dev/guides/getting-started for detailed instructions. Initially, it may seem a bit hectic, but trust me, it's worth it! :P 
-* Install MatchZy 
-	* Download the latest [MatchZy release](https://github.com/shobhit-pathak/MatchZy/releases/) and extract the files to the csgo/ directory of the dedicated server.
-	* Verify the installation by typing `css_plugins list` and you should see MatchZy by WD- listed there.
+Use a Counter-Strike 2 dedicated server with Metamod and CounterStrikeSharp already installed. For a Windows server, extract the MatchZy base ZIP into the server's `csgo/` directory. The archive contains `addons/` and `cfg/`.
 
-**Note**: If you want to use MatchZy on Windows server, you will need Windows build of `counterstrikesharp` which is available on its [releases page](https://github.com/roflmuffin/CounterStrikeSharp/releases)
+- The plugin loads from `addons/counterstrikesharp/plugins/MatchZy/MatchZy.dll`.
+- MatchZy loads its configuration from `cfg/MatchZy/`.
+- Use competitive mode on the server. MatchZy applies its warmup, knife and live rules on the current map.
+
+CS2-Bot-Improver can be installed separately. It controls Bot behavior, including purchases, movement, aim, models and grenade use. MatchZy handles the roster and places Bots into open slots.
+
+For an existing installation, follow [the upgrade steps](configuration.md#upgrading-from-older-matchzy-versions) before replacing the base cfg files.

@@ -1,8 +1,11 @@
-Since this plugin is built on C#, [.NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) will be required if you intend to make changes in this plugin. Once you have that installed,
+# Building MatchZy
 
-1. Clone the repository
-2. Use `dotnet restore` to restore and install the dependencies.
-3. Make your changes
-4. Use `dotnet publish` command and you'll get a folder called `bin` in your plugin directory.
-5. Navigate to `bin/Release/net8.0/publish/`and copy all the content from there and paste it into `csgo/addons/counterstrikesharp/plugins/MatchZy` (CounterStrikeSharp.API.dll and CounterStrikeSharp.API.pdb can be skipped)
-6. It's done! Now you can test your changes, and also contribute to the plugin if you want to :p 
+MatchZy targets .NET 8 and CounterStrikeSharp.API 1.0.342. Build from the repository root.
+
+```powershell
+dotnet build MatchZy.csproj -c Release -nologo
+```
+
+For a base package, publish to `addons/counterstrikesharp/plugins/MatchZy/` in a staging directory. Include the published language files and SQLite runtime assets. Copy `config.cfg`, `warmup.cfg`, `knife.cfg` and `live.cfg` into `cfg/MatchZy/` inside the same staging directory. Archive the `addons/` and `cfg/` directories.
+
+The local engine event handlers are the entry points for match state. They capture scores and player stats on the game thread and queue independent SQLite operations in order. MatchZy exports the completed match from SQLite after the queued writes.

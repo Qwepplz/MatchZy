@@ -106,31 +106,37 @@ namespace MatchZy
             CsTeam GetStartingTeam(CCSPlayerController player) =>
                 warmupTeamLock.GetValueOrDefault(player.SteamID, player.Team);
 
-            var humans = Utilities.GetPlayers().Where(IsConnectedHumanMatchPlayer)
-                .OrderBy(player => player.UserId).ToList();
-            var ctHumans = humans.Where(player => GetStartingTeam(player) == CsTeam.CounterTerrorist).ToList();
-            var tHumans = humans.Where(player => GetStartingTeam(player) == CsTeam.Terrorist).ToList();
-            var spectators = humans.Where(player => GetStartingTeam(player) is CsTeam.Spectator or CsTeam.None).ToList();
-            var movedPlayers = ctHumans.Skip(targetPlayersPerTeam).Concat(tHumans.Skip(targetPlayersPerTeam))
-                .OrderBy(player => player.UserId).ToList();
-
-            ctHumans = ctHumans.Take(targetPlayersPerTeam).ToList();
-            tHumans = tHumans.Take(targetPlayersPerTeam).ToList();
-            foreach (var player in movedPlayers)
+            List<CCSPlayerController> humans = new();
+            List<CCSPlayerController> ctHumans = new();
+            List<CCSPlayerController> tHumans = new();
+            List<CCSPlayerController> spectators = new();
+            foreach (var player in Utilities.GetPlayers())
             {
+                if (!IsConnectedHumanMatchPlayer(player)) continue;
+
+                humans.Add(player);
                 CsTeam startingTeam = GetStartingTeam(player);
-                if (startingTeam == CsTeam.CounterTerrorist && tHumans.Count < targetPlayersPerTeam)
-                {
-                    tHumans.Add(player);
-                }
-                else if (startingTeam == CsTeam.Terrorist && ctHumans.Count < targetPlayersPerTeam)
-                {
-                    ctHumans.Add(player);
-                }
-                else
-                {
-                    spectators.Add(player);
-                }
+                if (startingTeam == CsTeam.CounterTerrorist) ctHumans.Add(player);
+                else if (startingTeam == CsTeam.Terrorist) tHumans.Add(player);
+                else if (startingTeam is CsTeam.Spectator or CsTeam.None) spectators.Add(player);
+            }
+
+            ctHumans.Sort((a, b) => (a.UserId ?? 0).CompareTo(b.UserId ?? 0));
+            tHumans.Sort((a, b) => (a.UserId ?? 0).CompareTo(b.UserId ?? 0));
+
+            while (ctHumans.Count > targetPlayersPerTeam)
+            {
+                var moved = ctHumans[^1];
+                ctHumans.RemoveAt(ctHumans.Count - 1);
+                if (tHumans.Count < targetPlayersPerTeam) tHumans.Add(moved);
+                else spectators.Add(moved);
+            }
+            while (tHumans.Count > targetPlayersPerTeam)
+            {
+                var moved = tHumans[^1];
+                tHumans.RemoveAt(tHumans.Count - 1);
+                if (ctHumans.Count < targetPlayersPerTeam) ctHumans.Add(moved);
+                else spectators.Add(moved);
             }
 
             matchzyTeam1.teamPlayers = ctHumans.Select(player => player.SteamID).ToHashSet();

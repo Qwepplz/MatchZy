@@ -60,7 +60,7 @@ namespace MatchZy
         public int chatTimerDelay = 13;
 
         // Game Config
-        public bool isKnifeRequired = true;
+        public bool isKnifeRequired = false;
 
 
         // User command - action map
@@ -69,6 +69,30 @@ namespace MatchZy
         // SQLite database
         private Database database = new();
     
+        private void ScheduleWarmup(int version, bool lockCurrentTeams = false)
+        {
+            AddTimer(1.0f, () =>
+            {
+                if (teamAssignmentVersion != version || matchStarted) return;
+
+                UpdatePlayersMap();
+                StartWarmup();
+
+                if (!lockCurrentTeams) return;
+
+                foreach (var player in playerData.Values)
+                {
+                    if (!IsConnectedHumanMatchPlayer(player)) continue;
+
+                    CsTeam team = player.Team;
+                    if (team is CsTeam.CounterTerrorist or CsTeam.Terrorist)
+                    {
+                        warmupTeamLock.TryAdd(player.SteamID, team);
+                    }
+                }
+            }, CounterStrikeSharp.API.Modules.Timers.TimerFlags.STOP_ON_MAPCHANGE);
+        }
+
         public override void Load(bool hotReload) {
             
             LoadAdmins();
@@ -82,9 +106,6 @@ namespace MatchZy
             teamSides[matchzyTeam2] = "TERRORIST";
             reverseTeamSides["CT"] = matchzyTeam1;
             reverseTeamSides["TERRORIST"] = matchzyTeam2;
-
-            if (hotReload) UpdatePlayersMap();
-            StartWarmup();
 
             commandActions = new Dictionary<string, Action<CCSPlayerController?, CommandInfo?>>(StringComparer.OrdinalIgnoreCase) {
                 { ".stay", OnTeamStay },
@@ -194,14 +215,7 @@ namespace MatchZy
             RegisterListener<Listeners.OnMapStart>(mapName =>
             {
                 ResetMatch(false);
-                int warmupAtMapStart = teamAssignmentVersion;
-                AddTimer(1.0f, () =>
-                {
-                    if (teamAssignmentVersion != warmupAtMapStart || matchStarted) return;
-
-                    UpdatePlayersMap();
-                    StartWarmup();
-                }, CounterStrikeSharp.API.Modules.Timers.TimerFlags.STOP_ON_MAPCHANGE);
+                ScheduleWarmup(teamAssignmentVersion);
             });
 
             RegisterEventHandler<EventPlayerDeath>((@event, info) => {
@@ -244,7 +258,20 @@ namespace MatchZy
                 return HookResult.Continue;
             });
 
+            int version = teamAssignmentVersion;
+            Server.NextWorldUpdate(() =>
+            {
+                if (teamAssignmentVersion != version || matchStarted) return;
+
+                ScheduleWarmup(version, lockCurrentTeams: true);
+            });
+
             Console.WriteLine($"[{ModuleName} {ModuleVersion} LOADED] MatchZy by WD- (https://github.com/shobhit-pathak/)");
+        }
+
+        public override void Unload(bool hotReload)
+        {
+            teamAssignmentVersion++;
         }
     }
 }

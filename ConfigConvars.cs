@@ -17,7 +17,7 @@ namespace MatchZy
         public FakeConVar<string> matchStartMessage = new("matchzy_match_start_message", "Message to show when the match starts. Use $$$ to break message into multiple lines. Set to \"\" to disable.", "");
 
         
-        [ConsoleCommand("matchzy_knife_enabled_default", "Whether knife round is enabled by default or not. Default value: true")]
+        [ConsoleCommand("matchzy_knife_enabled_default", "Enable knife rounds by default. Defaults to false.")]
         public void MatchZyKnifeConvar(CCSPlayerController? player, CommandInfo command)
         {
             if (player != null) return;

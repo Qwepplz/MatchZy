@@ -11,7 +11,7 @@ MatchZy loads these files from `csgo/cfg/MatchZy/`. It executes the optional ove
 
 Keep server-specific changes in the override files. MatchZy provides code defaults for a missing base file. Its competitive defaults keep friendly fire and automatic team balancing off and retain halftime and overtime. Let MatchZy control Bot counts with `bot_quota_mode normal` and the CT/T vacancy counts established at match start.
 
-`matchzy_knife_enabled_default` accepts `true`, `false`, `1`, and `0`, with or without quotes. Other settings in `config.cfg` cover chat prefixes, reminder timing, and the optional match-start message.
+Knife rounds are disabled by default. To enable them, set `matchzy_knife_enabled_default` to `true` in `config_override.cfg`, which runs after `config.cfg`. The setting accepts `true`, `false`, `1`, and `0`, with or without quotes. Other settings in `config.cfg` cover chat prefixes, reminder timing, and the optional match-start message.
 
 ## Administrators
 
